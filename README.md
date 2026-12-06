@@ -28,10 +28,14 @@ People lose money to scams because the message looks urgent and real, and nobody
 
 ### Five-stage pipeline
 
+![Five-stage pipeline](docs/diagrams/pipeline.svg)
+
+<details><summary>Mermaid source (GitHub renders this natively)</summary>
+
 ```mermaid
 flowchart TD
   U["User (message, link, email or screenshot)"] --> W["Web app (English, Hindi, Telugu)"]
-  W -- "POST /api/analyze" --> S["Node server (rate limit, size limits, CSP)"]
+  W -->|"POST /api/analyze"| S["Node server (rate limit, size limits, CSP)"]
   S --> S1["1. Extract and normalise (vision reads screenshots, cleanup, mask personal data)"]
   S1 --> R["Rule engine (30+ patterns, email headers)"]
   S1 --> URL["URL intelligence (lookalikes, redirects, domain age, DNS, TLS)"]
@@ -43,10 +47,16 @@ flowchart TD
   RAG --> S3
   S3 --> S4["4. Risk fusion (weighted score, floors and caps)"]
   S4 --> S5["5. Explain and guide (highlights, tactics, do and do-not, report links)"]
-  S5 -- "result JSON" --> W
+  S5 -->|"result JSON"| W
 ```
 
+</details>
+
 ### System and network view
+
+![System and network view](docs/diagrams/network.svg)
+
+<details><summary>Mermaid source</summary>
 
 ```mermaid
 flowchart LR
@@ -72,13 +82,19 @@ flowchart LR
     Target["Link under test (DNS, TLS, redirects)"]
   end
 
-  App <-- "HTTPS JSON" --> Routes
-  Pipe -- "masked text only" --> Gemini
+  App <-->|"HTTPS JSON"| Routes
+  Pipe -->|"masked text only"| Gemini
   Pipe --> Rep
-  Pipe -- "SSRF-guarded" --> Target
+  Pipe -->|"SSRF-guarded"| Target
 ```
 
+</details>
+
 ### Request flow
+
+![Request flow](docs/diagrams/sequence.svg)
+
+<details><summary>Mermaid source</summary>
 
 ```mermaid
 sequenceDiagram
@@ -114,7 +130,13 @@ sequenceDiagram
   Web-->>User: 18. Stamped verdict, numbered notes, what to do now
 ```
 
+</details>
+
 ### How the risk score is built
+
+![How the risk score is built](docs/diagrams/fusion.svg)
+
+<details><summary>Mermaid source</summary>
 
 ```mermaid
 flowchart TD
@@ -131,9 +153,15 @@ flowchart TD
   Score --> Dangerous["70 to 100: Dangerous"]
 ```
 
+</details>
+
 `R = wL*L + wU*U + wD*D + wK*K + wS*S`, renormalised over the signals that exist. "Not on a blocklist" never lowers the score.
 
 ### Defending against hostile input
+
+![Defending against hostile input](docs/diagrams/threat-model.svg)
+
+<details><summary>Mermaid source</summary>
 
 ```mermaid
 flowchart TD
@@ -148,6 +176,8 @@ flowchart TD
   In --> Link["Link probing: only known URL shorteners followed, private and internal addresses refused"]
   Keys["API keys: server environment only, sent in headers, never to the browser"]
 ```
+
+</details>
 
 ## Quick start
 
@@ -195,6 +225,7 @@ lib/text.js          normalise, redact, injection detection
 data/scam_patterns.json
 public/              frontend (vanilla ES modules)
 tests/               e2e, eval sets, mock Gemini
+docs/diagrams/       architecture diagrams (SVG)
 ```
 
 ## Security choices

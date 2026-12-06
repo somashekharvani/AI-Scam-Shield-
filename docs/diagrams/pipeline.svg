@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-label="Five-stage analysis pipeline">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+      .title { font: 700 17px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #0f172a; }
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .primary { fill: #eef2ff; stroke: #2438A8; stroke-width: 1.8; }
+      .stage { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.6; }
+      .warn { fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; }
+      .done { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+      .lbl { font: 600 13.5px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .sub { font: 400 11.5px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+      .elbl { font: 500 11px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #2438A8; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="558" rx="12" class="bg"/>
+  <text x="460" y="30" class="title" text-anchor="middle">Five-Stage Analysis Pipeline</text>
+
+  <!-- Top Row -->
+  <rect x="40" y="52" width="230" height="58" rx="8" class="box"/>
+  <text x="155" y="77" class="lbl">User</text>
+  <text x="155" y="96" class="sub">Message, link, email or screenshot</text>
+
+  <rect x="330" y="52" width="230" height="58" rx="8" class="primary"/>
+  <text x="445" y="77" class="lbl">Web App</text>
+  <text x="445" y="96" class="sub">English, Hindi, Telugu</text>
+
+  <rect x="630" y="52" width="250" height="58" rx="8" class="primary"/>
+  <text x="755" y="77" class="lbl">Node Server</text>
+  <text x="755" y="96" class="sub">Rate limit, size limits, CSP</text>
+
+  <line x1="270" y1="81" x2="328" y2="81" class="edge"/>
+  <line x1="560" y1="81" x2="628" y2="81" class="edge"/>
+  <text x="594" y="73" class="elbl">POST /api/analyze</text>
+
+  <!-- Stage 1 -->
+  <rect x="110" y="144" width="700" height="56" rx="8" class="stage"/>
+  <text x="460" y="168" class="lbl">1. Extract and Normalise</text>
+  <text x="460" y="187" class="sub">Gemini vision reads screenshots, strips hidden/lookalike chars, detects injection, masks personal data</text>
+
+  <path d="M 755 110 L 755 127 L 460 127 L 460 142" class="edge"/>
+
+  <!-- Stage 2 -->
+  <rect x="40" y="236" width="195" height="68" rx="8" class="box"/>
+  <text x="137.5" y="263" class="lbl">2a. Rule Engine</text>
+  <text x="137.5" y="283" class="sub">30+ patterns, email headers</text>
+
+  <rect x="255" y="236" width="205" height="68" rx="8" class="box"/>
+  <text x="357.5" y="263" class="lbl">2b. URL Intelligence</text>
+  <text x="357.5" y="283" class="sub">Lookalikes, redirects, RDAP, DNS, TLS</text>
+
+  <rect x="480" y="236" width="195" height="68" rx="8" class="box"/>
+  <text x="577.5" y="263" class="lbl">2c. Reputation APIs</text>
+  <text x="577.5" y="283" class="sub">Safe Browsing, VirusTotal, urlscan.io</text>
+
+  <rect x="695" y="236" width="185" height="68" rx="8" class="box"/>
+  <text x="787.5" y="263" class="lbl">2d. Scam Library (RAG)</text>
+  <text x="787.5" y="283" class="sub">37 patterns, TF-IDF + embeddings</text>
+
+  <path d="M 260 200 L 260 218 L 137.5 218 L 137.5 234" class="edge"/>
+  <path d="M 380 200 L 380 218 L 357.5 218 L 357.5 234" class="edge"/>
+  <path d="M 540 200 L 540 218 L 577.5 218 L 577.5 234" class="edge"/>
+  <path d="M 660 200 L 660 218 L 787.5 218 L 787.5 234" class="edge"/>
+
+  <!-- Stage 3 -->
+  <rect x="110" y="342" width="700" height="56" rx="8" class="primary"/>
+  <text x="460" y="366" class="lbl">3. AI Reasoning</text>
+  <text x="460" y="385" class="sub">Gemini JSON schema, tool-calling agent, independent second opinion for borderline scores (40-60)</text>
+
+  <path d="M 137.5 304 L 137.5 323 L 260 323 L 260 340" class="edge"/>
+  <path d="M 357.5 304 L 357.5 323 L 380 323 L 380 340" class="edge"/>
+  <path d="M 577.5 304 L 577.5 323 L 540 323 L 540 340" class="edge"/>
+  <path d="M 787.5 304 L 787.5 323 L 660 323 L 660 340" class="edge"/>
+
+  <!-- Stage 4 & 5 -->
+  <rect x="110" y="438" width="310" height="64" rx="8" class="warn"/>
+  <text x="265" y="465" class="lbl">4. Risk Fusion</text>
+  <text x="265" y="485" class="sub">Weighted blend, 25% max-pull, floors and caps</text>
+
+  <rect x="490" y="438" width="320" height="64" rx="8" class="done"/>
+  <text x="650" y="465" class="lbl">5. Explain and Guide</text>
+  <text x="650" y="485" class="sub">Highlights, tactics, do/do-not, 1930 &amp; cybercrime.gov.in</text>
+
+  <path d="M 320 398 L 320 418 L 265 418 L 265 436" class="edge"/>
+  <line x1="420" y1="470" x2="488" y2="470" class="edge"/>
+
+  <!-- Return JSON -->
+  <path d="M 810 470 L 892 470 L 892 30 L 445 30 L 445 50" class="edge" stroke-dasharray="5,4"/>
+  <text x="850" y="458" class="elbl">result JSON</text>
+</svg>

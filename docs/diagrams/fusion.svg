@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="How the risk score is built">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+      .title { font: 700 17px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #0f172a; }
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .primary { fill: #eef2ff; stroke: #2438A8; stroke-width: 1.6; }
+      .safe { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+      .susp { fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; }
+      .dang { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; }
+      .lbl { font: 600 13px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .sub { font: 400 11px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="428" rx="12" class="bg"/>
+  <text x="460" y="30" class="title" text-anchor="middle">How the Risk Score Is Built</text>
+
+  <!-- 5 Signal Inputs -->
+  <rect x="35" y="56" width="245" height="54" rx="8" class="box"/>
+  <text x="157.5" y="80" class="lbl">L: AI Analyst</text>
+  <text x="157.5" y="98" class="sub">Weight 0.35</text>
+
+  <rect x="35" y="124" width="245" height="54" rx="8" class="box"/>
+  <text x="157.5" y="148" class="lbl">U: Security Databases</text>
+  <text x="157.5" y="166" class="sub">Weight 0.25 (used only when hit exists)</text>
+
+  <rect x="35" y="192" width="245" height="54" rx="8" class="box"/>
+  <text x="157.5" y="216" class="lbl">D: Link and Domain</text>
+  <text x="157.5" y="234" class="sub">Weight 0.15</text>
+
+  <rect x="35" y="260" width="245" height="54" rx="8" class="box"/>
+  <text x="157.5" y="284" class="lbl">K: Wording Rules</text>
+  <text x="157.5" y="302" class="sub">Weight 0.15</text>
+
+  <rect x="35" y="328" width="245" height="54" rx="8" class="box"/>
+  <text x="157.5" y="352" class="lbl">S: Known-Scam Similarity</text>
+  <text x="157.5" y="370" class="sub">Weight 0.10</text>
+
+  <!-- Fusion Steps -->
+  <rect x="345" y="82" width="265" height="68" rx="8" class="primary"/>
+  <text x="477.5" y="110" class="lbl">Weighted Blend</text>
+  <text x="477.5" y="129" class="sub">Missing signals dropped, weights renormalised</text>
+
+  <rect x="345" y="186" width="265" height="64" rx="8" class="primary"/>
+  <text x="477.5" y="214" class="lbl">Pull 25% Toward Strongest Signal</text>
+  <text x="477.5" y="233" class="sub">Prevents dilution when one detector spikes</text>
+
+  <rect x="345" y="286" width="265" height="86" rx="8" class="susp"/>
+  <text x="477.5" y="311" class="lbl">Safety Floors and Caps</text>
+  <text x="477.5" y="330" class="sub">Safe Browsing hit: at least 90</text>
+  <text x="477.5" y="346" class="sub">Digital arrest script: at least 85</text>
+  <text x="477.5" y="362" class="sub">Genuine OTP notice: at most 15</text>
+
+  <!-- Connectors left to blend -->
+  <path d="M 280 83 L 312 83 L 312 116 L 343 116" class="edge"/>
+  <path d="M 280 151 L 312 151 L 312 116 L 343 116" class="edge"/>
+  <path d="M 280 219 L 312 219 L 312 116 L 343 116" class="edge"/>
+  <path d="M 280 287 L 312 287 L 312 116 L 343 116" class="edge"/>
+  <path d="M 280 355 L 312 355 L 312 116 L 343 116" class="edge"/>
+
+  <line x1="477.5" y1="150" x2="477.5" y2="184" class="edge"/>
+  <line x1="477.5" y1="250" x2="477.5" y2="284" class="edge"/>
+
+  <!-- Output Verdict -->
+  <rect x="675" y="82" width="210" height="58" rx="8" class="primary"/>
+  <text x="780" y="108" class="lbl">Final Risk Score</text>
+  <text x="780" y="126" class="sub">0 to 100</text>
+
+  <rect x="675" y="176" width="210" height="56" rx="8" class="safe"/>
+  <text x="780" y="201" class="lbl">Looks Safe</text>
+  <text x="780" y="219" class="sub">Score 0 to 29</text>
+
+  <rect x="675" y="248" width="210" height="56" rx="8" class="susp"/>
+  <text x="780" y="273" class="lbl">Suspicious</text>
+  <text x="780" y="291" class="sub">Score 30 to 69</text>
+
+  <rect x="675" y="320" width="210" height="56" rx="8" class="dang"/>
+  <text x="780" y="345" class="lbl">Dangerous</text>
+  <text x="780" y="363" class="sub">Score 70 to 100</text>
+
+  <path d="M 610 329 L 642 329 L 642 111 L 673 111" class="edge"/>
+  <path d="M 675 111 L 642 111" fill="none"/>
+  <path d="M 780 140 L 780 158 L 655 158 L 655 204 L 673 204" class="edge"/>
+  <path d="M 655 204 L 655 276 L 673 276" class="edge"/>
+  <path d="M 655 276 L 655 348 L 673 348" class="edge"/>
+</svg>
