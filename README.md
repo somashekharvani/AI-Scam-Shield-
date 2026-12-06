@@ -2,6 +2,8 @@
 
 Detect, explain, and prevent digital scams in **English**, **Hindi**, and **Telugu**.
 
+**Live Demo:** https://ai-scam-shield-rouge-nine.vercel.app/
+
 Paste a suspicious message, link, email, or screenshot to get a clear risk verdict, highlighted red flags, and next steps. Built for **PromptWars x Sphoorthy Engineering College (Hack2Skill)**.
 
 ## Features
